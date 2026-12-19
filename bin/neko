@@ -1,0 +1,81 @@
+#!/usr/bin/env bash
+
+source "$scripts_dir/lib/help.sh"
+source "$scripts_dir/lib/log.sh"
+
+echo-debug args count: "$#"
+packages_dir="$scripts_dir/lib/packages"
+
+install_handler() {
+    echo-debug "$#"
+    if [ "$#" -eq 0 ]; then
+        echo-error "no packages were specified"
+        exit 1
+    fi
+    local exit_code=0
+    for package in "$@"; do
+        local installer="$packages_dir/$package"
+        if ! [ -x "$packages_dir/$package" ]; then
+            echo-error "package $package was not found"
+            exit_code=1
+            continue
+        fi
+        echo-info "running $package installer..."
+        if ! "$installer"; then
+            echo-error "$package installer failed"
+            exit_code=1
+        else
+            echo-info "$package installer succeeded"
+        fi
+    done
+    exit "$exit_code"
+}
+
+list_handler() {
+    case "$1" in
+        i|installed)
+            ls -1 --color=always --ignore=bin "$tools_dir"
+            if [ "$?" -ne 0 ]; then
+                echo-error "ls $tools_dir failed"
+                exit 1
+            fi
+            exit 0
+            ;;
+        a|available)
+            ls -1 --color=always "$packages_dir"
+            if [ "$?" -ne 0 ]; then
+                echo-error "ls $tools_dir failed"
+                exit 1
+            fi
+            exit 0
+            ;;
+        *)
+            echo-error "$1 is not a valid param"
+            ;;
+    esac
+}
+
+case "$1" in
+    *)
+        echo-debug "processing arg: '$1'"
+        ;;&
+    i|install)
+        shift; install_handler "$@"
+        ;;
+    l|list)
+        shift; list_handler "$@"
+        ;;
+    la)
+        list_handler "available"
+        ;;
+    li)
+        list_handler "installed"
+        ;;
+    h|help)
+        echo-help; exit 0;
+        ;;
+    *)
+        echo-error "not a valid command"
+        exit 1
+        ;;
+esac

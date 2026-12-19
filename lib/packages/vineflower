@@ -2,7 +2,7 @@
 
 source "$scripts_dir/lib/log.sh"
 
-echo-info "installing lemminx..."
+echo-info "installing vineflower..."
 
 namespace="vineflower"
 url="https://github.com/Vineflower/vineflower/releases/download/1.12.0/vineflower-1.12.0.jar"
