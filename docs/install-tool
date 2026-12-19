@@ -1,0 +1,35 @@
+install-tool is a utility script to help download packages or whatever.
+
+required:
+    -n | --namespace      Defines the folder in $tools_dir where the
+                          package will installed. It should be one package per
+                          namespace.
+
+    -i | --installer      Defines the installer to be used must be present
+                          in "$scripts_dir/lib/installers/"
+optional:
+    -p | --param          Defines the parameters to be passed to the installer.
+                          Each parameter is preceded by -p | --param. For
+                          example:
+                          install-tool -n "program" -i curl -p "$url" -p "program.exe"
+
+    -b | --bin            Used to create scripts that runs a installed binary. The
+                          scripts are created in "$tools_dir/bin/". The name of
+                          script will be the basename of the parameter passed.
+                          There can be multiple bins. each bin is preceded by -b |
+                          --bin. Note that: the binary itself will remain in the
+                          "$tools_dir/$namespace/" depending on the package
+                          installer the binary may within additional levels of
+                          folders for example when installing using npm the
+                          binaries are usually in
+                          "$tools_dir/$namespace/node_modules/.bin/". So The way
+                          the exact path of the actual binary is resolved depends
+                          on the installer.
+
+    -s | --skip-staging  Used to skip the staging phase. Some installers
+                         (example: pip so that venv works) use this option even
+                         if not specified.
+
+    -h | --help          Prints this then exit.
+
+

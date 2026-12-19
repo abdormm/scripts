@@ -4,5 +4,10 @@
 _BASH_LIB_HELP=1
 
 echo-help() {
-    echo "this is help"
+    local doc_file="$scripts_dir/docs/$(basename ${0})"
+    if [ -f "$doc_file" ]; then
+        cat "$doc_file"
+    else
+        echo "No help available"
+    fi
 }
